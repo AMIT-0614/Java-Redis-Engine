@@ -5,6 +5,7 @@ import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
+import java.security.MessageDigest;
 import java.util.*;
 import java.util.concurrent.*;
 
@@ -32,7 +33,7 @@ public class WebClient {
         }
     }
 
-    private static final String OWNER_PASSWORD = System.getenv().getOrDefault("OWNER_PASS", "owner123");
+    private static final String OWNER_PASSWORD_HASH = "790e294c25e704e042c899bb4dbb696b9daa2ed330d270082599f8591dc62b96";
     private static final Path USERS_DB_PATH = Paths.get("users.db");
 
     private static final Map<String, UserAccount> accounts = new ConcurrentHashMap<>();
@@ -105,7 +106,7 @@ public class WebClient {
             String ip = exchange.getRemoteAddress().getAddress().getHostAddress();
 
             if (!ownerPass.isEmpty()) {
-                if (OWNER_PASSWORD.equals(ownerPass)) {
+                if (verifyOwnerPassword(ownerPass)) {
                     String token = "OWNER-" + UUID.randomUUID();
                     validOwnerTokens.add(token);
                     sendText(exchange, 200, "OWNER|" + token);
@@ -209,8 +210,21 @@ public class WebClient {
         System.out.println("  Java Redis Web App (Full User Profiles + Owner) Ready");
         System.out.println("  Local URL:  http://localhost:" + webPort);
         System.out.println("  Mobile URL: http://" + localIp + ":" + webPort);
-        System.out.println("  Owner Pass: " + OWNER_PASSWORD);
         System.out.println("====================================================");
+    }
+
+    private static boolean verifyOwnerPassword(String inputPass) {
+        String envPass = System.getenv("OWNER_PASS");
+        if (envPass != null && !envPass.isEmpty()) {
+            return envPass.equals(inputPass);
+        }
+        try {
+            byte[] hash = MessageDigest.getInstance("SHA-256")
+                    .digest(inputPass.getBytes(StandardCharsets.UTF_8));
+            return HexFormat.of().formatHex(hash).equals(OWNER_PASSWORD_HASH);
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     private static String sanitize(String input) {
