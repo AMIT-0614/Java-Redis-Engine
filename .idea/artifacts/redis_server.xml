@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="redis-server">
+    <output-path>$PROJECT_DIR$/out/artifacts/redis_server</output-path>
+    <root id="archive" name="Build_your_own_Redis.jar">
+      <element id="module-output" name="Build_your_own_Redis" />
+    </root>
+  </artifact>
+</component>
