@@ -33,7 +33,7 @@ public class WebClient {
         }
     }
 
-    private static final String OWNER_PASSWORD_HASH = "790e294c25e704e042c899bb4dbb696b9daa2ed330d270082599f8591dc62b96";
+    private static final String OWNER_PASSWORD_HASH = "a1cd61741a34bc5c61c217ee9e67a208d3d5458be9aee7dc76cdaa7ed65318d0";
     private static final Path USERS_DB_PATH = Paths.get("users.db");
 
     private static final Map<String, UserAccount> accounts = new ConcurrentHashMap<>();
