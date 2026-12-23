@@ -2,6 +2,10 @@
 
 A full-fledged, multi-protocol **Redis-compatible database engine** built from scratch in pure Java (zero external dependencies), complete with a **non-blocking NIO event loop**, **binary-safe RESP parser**, **native Windows desktop executables**, and a **mobile-friendly Web & Owner Control Portal**.
 
+## Live Demo & Downloads
+- **Live Web Portal (PC & Mobile Browsers):** [JAVA-Redis-Engine](https://java-redis-engine.onrender.com) *(Runs directly in Chrome, Edge, Safari, or any web browser)*
+- **Windows Desktop Application (`.exe`):** [Download v1.0.0 Release](https://github.com/AMIT-0614/Java-Redis-Engine/releases/latest) *(Standalone 64-bit executables with bundled JVM)*
+
 ---
 
 ## Key Features
